@@ -611,6 +611,8 @@ void antilag_lagmove_all_proj(gedict_t *owner, gedict_t *e)
 
 			self = oself;
 			antilag_unmove_all(); // emergency antilag cleanup
+			if (HAVEEXTENSION(G_SETLASTRUNTIME))
+				trap_SetLastRuntime(NUM_FOR_EDICT(e));			
 			return;
 		}
 	}
@@ -652,6 +654,8 @@ void antilag_lagmove_all_proj(gedict_t *owner, gedict_t *e)
 
 	// restore origins to held values
 	antilag_unmove_all();
+	if (HAVEEXTENSION(G_SETLASTRUNTIME))
+		trap_SetLastRuntime(NUM_FOR_EDICT(e));
 	time_corrected = g_globalvars.time;
 }
 

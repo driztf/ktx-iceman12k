@@ -493,6 +493,11 @@ void trap_SetSendNeeded(int subject, int flags, int to)
 	syscall(G_SETSENDNEEDED, subject, flags, to);
 }
 
+void trap_SetLastRuntime(intptr_t edn)
+{
+	syscall(G_SETLASTRUNTIME, edn);
+}
+
 
 #ifdef FTESV
 void trap_changelevelHub(const char *name, const char *entityname, const char *startspot)
